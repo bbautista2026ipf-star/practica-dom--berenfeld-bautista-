@@ -30,3 +30,45 @@ const personajes = [
       "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/5-abraxas.jpg",
   },
 ];
+
+const contenedorGaleria = document.getElementById("galeria-superheroes");
+const inputBusqueda = document.getElementById("input-busqueda");
+const btnBuscar = document.getElementById("btn-buscar");
+
+const renderizarPersonajes = (listaPersonajes) => {
+  contenedorGaleria.innerHTML = "";
+
+  listaPersonajes.forEach((personaje) => {
+    const { nombre, imagen } = personaje;
+
+    const colDiv = document.createElement("div");
+    colDiv.classList.add("col");
+
+    colDiv.innerHTML = `
+      <div class="card shadow-sm h-100 super-card">
+        <img src="${imagen}" class="card-img-top" alt="${nombre}">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title text-center mb-0">${nombre}</h5>
+          </div>
+      </div>
+    `;
+
+    contenedorGaleria.appendChild(colDiv);
+  });
+};
+
+const filtrarPersonajes = () => {
+  const terminoBusqueda = inputBusqueda.value.toLowerCase().trim();
+
+  const personajesFiltrados = personajes.filter((personaje) =>
+    personaje.nombre.toLowerCase().includes(terminoBusqueda),
+  );
+
+  renderizarPersonajes(personajesFiltrados);
+};
+
+btnBuscar.addEventListener("click", filtrarPersonajes);
+
+inputBusqueda.addEventListener("input", filtrarPersonajes);
+
+renderizarPersonajes(personajes);
